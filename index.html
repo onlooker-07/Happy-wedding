@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新婚之喜</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      background: #0b0b0d;
+      color: #e8d4a8;
+      font-family: "Noto Serif SC", serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    #particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .card {
+      position: relative;
+      padding: 60px 40px;
+      text-align: center;
+      z-index: 10;
+    }
+    .card::before, .card::after,
+    .line-t, .line-b {
+      content: "";
+      position: absolute;
+      border: 1px solid #d4b87a;
+      opacity: 0.6;
+    }
+    .card::before {
+      top: 16px;
+      left: 16px;
+      width: 24px;
+      height: 24px;
+      border-right: none;
+      border-bottom: none;
+    }
+    .card::after {
+      bottom: 16px;
+      right: 16px;
+      width: 24px;
+      height: 24px;
+      border-left: none;
+      border-top: none;
+    }
+    .line-t {
+      top: 16px;
+      right: 16px;
+      width: 24px;
+      height: 24px;
+      border-left: none;
+      border-bottom: none;
+    }
+    .line-b {
+      bottom: 16px;
+      left: 16px;
+      width: 24px;
+      height: 24px;
+      border-right: none;
+      border-top: none;
+    }
+    h1 {
+      font-size: 38px;
+      background: linear-gradient(135deg, #f7e6b7, #b88c47);
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+    }
+    h2 {
+      font-size: 30px;
+      background: linear-gradient(135deg, #f7e6b7, #b88c47);
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+    }
+    .bless-item {
+      font-size: 20px;
+      margin: 14px 0;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+    }
+    .bless-item:nth-child(2) { animation-delay: 0.8s; }
+    .bless-item:nth-child(3) { animation-delay: 1.5s; }
+    .bless-item:nth-child(4) { animation-delay: 2.2s; }
+    .bless-item:nth-child(5) { animation-delay: 2.9s; }
+    .bless-item:nth-child(6) { animation-delay: 3.6s; }
+    .bless-item:nth-child(7) { animation-delay: 4.3s; }
+    .bless-item:nth-child(8) { animation-delay: 5s; }
+    .bless-item:nth-child(9) { animation-delay: 5.7s; }
+    .bless-item:nth-child(10) { animation-delay: 6.4s; }
+    .bless-item:nth-child(11) { animation-delay: 7.1s; }
+    .bless-item:nth-child(12) { animation-delay: 7.8s; }
+    .xi {
+      margin-top: 40px;
+      font-size: 42px;
+      color: #c9a75f;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards 7.1s;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @media (max-width: 480px) {
+      .card { padding: 40px 24px; }
+      h1 { font-size: 28px; }
+      .bless-item { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="card">
+    <div class="line-t"></div>
+    <div class="line-b"></div>
+    <h1>新婚之喜</h1>
+    
+    <div class="bless-item">山河辽阔</div>
+    <div class="bless-item">有幸相逢</div>
+    <div class="bless-item">以爱赴约</div>
+    <div class="bless-item">白首相伴</div>
+    <div class="bless-item">共赴朝夕</div>
+    <div class="bless-item">同渡山海</div>
+    <div class="bless-item">岁岁安澜</div>
+    <div class="bless-item">爱意长存</div>
+    <div class="xi">囍</div>
+    <div class="bless-item">欣逢良辰，祝二位新婚。愿三餐四季温柔相伴，朝暮朝夕爱意不减，岁岁年年，共赴山海。</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h, particles = [];
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * w;
+        this.y = h + 10;
+        this.r = Math.random() * 1.2 + 0.3;
+        this.speedY = Math.random() * 0.4 + 0.2;
+        this.alpha = Math.random() * 0.5 + 0.2;
+        this.twinkle = Math.random() * 0.02;
+      }
+      update() {
+        this.y -= this.speedY;
+        this.alpha += this.twinkle;
+        if (this.alpha > 0.7 || this.alpha < 0.1) this.twinkle *= -1;
+        if (this.y < -10) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(232, 212, 168, ${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    if (!prefersReduced) {
+      for (let i = 0; i < 80; i++) particles.push(new Particle());
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
